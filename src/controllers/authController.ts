@@ -1,10 +1,10 @@
 import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
+import jwt, { SignOptions } from 'jsonwebtoken';
 import { supabase } from '@/config/supabase';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'seu-jwt-secret-super-seguro';
-const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '24h';
+const JWT_SECRET: string = process.env.JWT_SECRET || 'seu-jwt-secret-super-seguro';
+const JWT_EXPIRES_IN: string = process.env.JWT_EXPIRES_IN || '24h';
 
 export class AuthController {
   static async login(req: Request, res: Response): Promise<void> {
@@ -45,24 +45,25 @@ export class AuthController {
       }
 
       // Gerar token JWT
-      const token = jwt.sign(
-        {
-          id: user.id_usuario,
-          email: user.email,
-          tipo_usuario: user.tipo_usuario
-        },
-        JWT_SECRET,
-        { expiresIn: JWT_EXPIRES_IN }
-      );
+      const payload = {
+        id: user.id_usuario,
+        email: user.email,
+        tipo_usuario: user.tipo_usuario
+      };
+      
+      const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '24h' });
 
-      // Remover senha da resposta
-      const { senha: _, ...userSemSenha } = user;
+      // Retornar apenas dados essenciais para o cliente
+      const userData = {
+        id_usuario: user.id_usuario,
+        tipo_usuario: user.tipo_usuario
+      };
 
       res.json({
         success: true,
         message: 'Login realizado com sucesso',
         data: {
-          user: userSemSenha,
+          user: userData,
           token
         }
       });

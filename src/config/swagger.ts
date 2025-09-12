@@ -164,7 +164,20 @@ const options: swaggerJsdoc.Options = {
               type: 'object',
               properties: {
                 user: {
-                  $ref: '#/components/schemas/Usuario'
+                  type: 'object',
+                  properties: {
+                    id_usuario: {
+                      type: 'integer',
+                      description: 'ID único do usuário',
+                      example: 4
+                    },
+                    tipo_usuario: {
+                      type: 'string',
+                      enum: ['solicitante', 'admin'],
+                      description: 'Tipo/role do usuário',
+                      example: 'admin'
+                    }
+                  }
                 },
                 token: {
                   type: 'string',

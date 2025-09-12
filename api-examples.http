@@ -121,7 +121,53 @@ Content-Type: application/json
 DELETE {{baseUrl}}/chamados/1
 Authorization: Bearer {{token}}
 
-### 4. CONFIGURAÇÕES DO SISTEMA (APENAS ADMIN)
+### Listar meus próprios chamados (USUÁRIOS)
+GET {{baseUrl}}/meus-chamados
+Authorization: Bearer {{token}}
+
+### Buscar um dos meus chamados por ID (USUÁRIOS)
+GET {{baseUrl}}/meus-chamados/1
+Authorization: Bearer {{token}}
+
+### Deletar meu próprio chamado (USUÁRIOS)
+### Nota: Não é possível deletar chamados já concluídos
+DELETE {{baseUrl}}/meus-chamados/1
+Authorization: Bearer {{token}}
+
+### Editar qualquer chamado - Apenas status (APENAS ADMIN)
+PUT {{baseUrl}}/chamados/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "Em andamento"
+}
+
+### Editar qualquer chamado - Concluir com solução (APENAS ADMIN)
+PUT {{baseUrl}}/chamados/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "Concluído",
+  "solucao": "Problema resolvido substituindo o cartucho de tinta e limpando os cabeçotes de impressão."
+}
+
+### Editar qualquer chamado - Edição completa (APENAS ADMIN)
+PUT {{baseUrl}}/chamados/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "titulo": "Problema com impressora - Resolvido",
+  "descricao": "Impressora não funcionava devido a cartucho vazio e cabeçotes sujos",
+  "categoria": "impressora",
+  "prioridade": "Média",
+  "status": "Concluído",
+  "solucao": "Cartucho de tinta substituído, cabeçotes limpos e teste de impressão realizado com sucesso"
+}
+
+### 4. CONFIGURAÇÕES DO SISTEMA
 
 ### Listar setores disponíveis
 GET {{baseUrl}}/config/setores

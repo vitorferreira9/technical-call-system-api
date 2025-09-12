@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import { ConfigController } from '@/controllers/configController';
 import { authMiddleware } from '@/middlewares/auth';
-import { requireAdmin } from '@/middlewares/roles';
 
 const router = Router();
 
@@ -9,7 +8,7 @@ const router = Router();
  * @swagger
  * /config/setores:
  *   get:
- *     summary: Lista setores disponíveis (APENAS ADMIN)
+ *     summary: Lista setores disponíveis
  *     tags: [Configurações]
  *     description: Retorna a lista de setores/departamentos disponíveis no sistema
  *     security:
@@ -29,8 +28,8 @@ const router = Router();
  *                       items:
  *                         type: string
  *                       example: ["TI", "Vendas", "Finanças"]
- *       403:
- *         description: Acesso negado - apenas admins
+ *       401:
+ *         description: Token de acesso requerido
  *         content:
  *           application/json:
  *             schema:
@@ -42,13 +41,13 @@ const router = Router();
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get('/config/setores', authMiddleware, requireAdmin, ConfigController.getSetores);
+router.get('/config/setores', authMiddleware, ConfigController.getSetores);
 
 /**
  * @swagger
  * /config/categorias:
  *   get:
- *     summary: Lista categorias de chamados (APENAS ADMIN)
+ *     summary: Lista categorias de chamados
  *     tags: [Configurações]
  *     description: Retorna a lista de categorias disponíveis para chamados
  *     security:
@@ -68,8 +67,8 @@ router.get('/config/setores', authMiddleware, requireAdmin, ConfigController.get
  *                       items:
  *                         type: string
  *                       example: ["Wk Radar", "impressora", "internet", "outro"]
- *       403:
- *         description: Acesso negado - apenas admins
+ *       401:
+ *         description: Token de acesso requerido
  *         content:
  *           application/json:
  *             schema:
@@ -81,13 +80,13 @@ router.get('/config/setores', authMiddleware, requireAdmin, ConfigController.get
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get('/config/categorias', authMiddleware, requireAdmin, ConfigController.getCategorias);
+router.get('/config/categorias', authMiddleware, ConfigController.getCategorias);
 
 /**
  * @swagger
  * /config/prioridades:
  *   get:
- *     summary: Lista prioridades disponíveis (APENAS ADMIN)
+ *     summary: Lista prioridades disponíveis
  *     tags: [Configurações]
  *     description: Retorna a lista de prioridades disponíveis para chamados
  *     security:
@@ -107,8 +106,8 @@ router.get('/config/categorias', authMiddleware, requireAdmin, ConfigController.
  *                       items:
  *                         type: string
  *                       example: ["Baixa", "Média", "Alta", "Urgente"]
- *       403:
- *         description: Acesso negado - apenas admins
+ *       401:
+ *         description: Token de acesso requerido
  *         content:
  *           application/json:
  *             schema:
@@ -120,13 +119,13 @@ router.get('/config/categorias', authMiddleware, requireAdmin, ConfigController.
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get('/config/prioridades', authMiddleware, requireAdmin, ConfigController.getPrioridades);
+router.get('/config/prioridades', authMiddleware, ConfigController.getPrioridades);
 
 /**
  * @swagger
  * /config/status:
  *   get:
- *     summary: Lista status de chamados (APENAS ADMIN)
+ *     summary: Lista status de chamados
  *     tags: [Configurações]
  *     description: Retorna a lista de status disponíveis para chamados
  *     security:
@@ -146,8 +145,8 @@ router.get('/config/prioridades', authMiddleware, requireAdmin, ConfigController
  *                       items:
  *                         type: string
  *                       example: ["Aberto", "Em andamento", "Concluído", "Em atraso"]
- *       403:
- *         description: Acesso negado - apenas admins
+ *       401:
+ *         description: Token de acesso requerido
  *         content:
  *           application/json:
  *             schema:
@@ -159,13 +158,13 @@ router.get('/config/prioridades', authMiddleware, requireAdmin, ConfigController
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get('/config/status', authMiddleware, requireAdmin, ConfigController.getStatusChamados);
+router.get('/config/status', authMiddleware, ConfigController.getStatusChamados);
 
 /**
  * @swagger
  * /config:
  *   get:
- *     summary: Obter todas as configurações (APENAS ADMIN)
+ *     summary: Obter todas as configurações do sistema
  *     tags: [Configurações]
  *     description: Retorna todas as configurações do sistema em uma única requisição
  *     security:
@@ -208,8 +207,8 @@ router.get('/config/status', authMiddleware, requireAdmin, ConfigController.getS
  *                           items:
  *                             type: string
  *                           example: ["solicitante", "admin"]
- *       403:
- *         description: Acesso negado - apenas admins
+ *       401:
+ *         description: Token de acesso requerido
  *         content:
  *           application/json:
  *             schema:
@@ -221,6 +220,6 @@ router.get('/config/status', authMiddleware, requireAdmin, ConfigController.getS
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get('/config', authMiddleware, requireAdmin, ConfigController.getAllConfigs);
+router.get('/config', authMiddleware, ConfigController.getAllConfigs);
 
 export { router as configRoutes };

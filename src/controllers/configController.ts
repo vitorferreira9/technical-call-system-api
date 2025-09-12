@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { SYSTEM_OPTIONS } from '@/config/options';
 
 export class ConfigController {
-  // APENAS ADMIN - Listar setores disponíveis
+  // Listar setores disponíveis
   static async getSetores(req: Request, res: Response): Promise<void> {
     try {
       res.json({
@@ -19,7 +19,7 @@ export class ConfigController {
     }
   }
 
-  // APENAS ADMIN - Listar categorias de chamados disponíveis
+  // Listar categorias de chamados disponíveis
   static async getCategorias(req: Request, res: Response): Promise<void> {
     try {
       res.json({
@@ -36,7 +36,7 @@ export class ConfigController {
     }
   }
 
-  // APENAS ADMIN - Listar prioridades disponíveis
+  // Listar prioridades disponíveis
   static async getPrioridades(req: Request, res: Response): Promise<void> {
     try {
       res.json({
@@ -53,7 +53,7 @@ export class ConfigController {
     }
   }
 
-  // APENAS ADMIN - Listar status de chamados disponíveis
+  // Listar status de chamados disponíveis
   static async getStatusChamados(req: Request, res: Response): Promise<void> {
     try {
       res.json({
@@ -70,7 +70,7 @@ export class ConfigController {
     }
   }
 
-  // APENAS ADMIN - Obter todas as configurações do sistema
+  // Obter todas as configurações do sistema
   static async getAllConfigs(req: Request, res: Response): Promise<void> {
     try {
       res.json({
