@@ -1,0 +1,162 @@
+### Sistema de Chamados Técnicos - Exemplos de API
+### Baseado em autenticação JWT com roles
+
+@baseUrl = http://localhost:3000/api
+@token = seu-jwt-token-aqui
+
+### 1. AUTENTICAÇÃO
+
+### Login como Admin (Único do Sistema)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@sistema.com",
+  "senha": "Admin@123456"
+}
+
+### Login como Solicitante
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@empresa.com",
+  "senha": "123456"
+}
+
+### Obter dados do usuário autenticado
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### 2. GESTÃO DE USUÁRIOS (APENAS ADMINS)
+
+### Listar todos os usuários
+GET {{baseUrl}}/users
+Authorization: Bearer {{token}}
+
+### Buscar usuário por ID
+GET {{baseUrl}}/users/1
+Authorization: Bearer {{token}}
+
+### Criar novo usuário (Apenas Solicitantes)
+POST {{baseUrl}}/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Maria Santos",
+  "email": "maria.santos@empresa.com",
+  "senha": "123456",
+  "departamento": "Vendas",
+  "tipo_usuario": "solicitante"
+}
+
+### Atualizar usuário
+PUT {{baseUrl}}/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "João Silva Atualizado",
+  "email": "joao.novo@empresa.com",
+  "senha": "novaSenha123",
+  "departamento": "Finanças"
+}
+
+### Remover usuário
+DELETE {{baseUrl}}/users/1
+Authorization: Bearer {{token}}
+
+### 3. GESTÃO DE CHAMADOS
+
+### Listar todos os chamados (APENAS ADMIN)
+GET {{baseUrl}}/chamados
+Authorization: Bearer {{token}}
+
+### Buscar chamado por ID (APENAS ADMIN)
+GET {{baseUrl}}/chamados/1
+Authorization: Bearer {{token}}
+
+### Criar novo chamado (SOLICITANTES E ADMINS)
+POST {{baseUrl}}/chamados
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "titulo": "Problema com impressora",
+  "descricao": "A impressora do setor não está funcionando corretamente. Não consegue imprimir documentos.",
+  "categoria": "impressora",
+  "prioridade": "Média"
+}
+
+### Atualizar status do chamado (Apenas Admins)
+PUT {{baseUrl}}/chamados/1/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "Em andamento"
+}
+
+### Concluir chamado com solução (Apenas Admins)
+PUT {{baseUrl}}/chamados/1/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "Concluído",
+  "solucao": "Problema resolvido substituindo o cartucho de tinta e limpando os cabeçotes de impressão."
+}
+
+### Marcar chamado como em atraso (APENAS ADMIN)
+PUT {{baseUrl}}/chamados/1/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "Em atraso"
+}
+
+### Deletar chamado (APENAS ADMIN)
+DELETE {{baseUrl}}/chamados/1
+Authorization: Bearer {{token}}
+
+### 4. CONFIGURAÇÕES DO SISTEMA (APENAS ADMIN)
+
+### Listar setores disponíveis
+GET {{baseUrl}}/config/setores
+Authorization: Bearer {{token}}
+
+### Listar categorias de chamados
+GET {{baseUrl}}/config/categorias
+Authorization: Bearer {{token}}
+
+### Listar prioridades
+GET {{baseUrl}}/config/prioridades
+Authorization: Bearer {{token}}
+
+### Listar status de chamados
+GET {{baseUrl}}/config/status
+Authorization: Bearer {{token}}
+
+### Obter todas as configurações
+GET {{baseUrl}}/config
+Authorization: Bearer {{token}}
+
+### 5. ROTAS DE TESTE
+
+### Teste simples
+GET {{baseUrl}}/test
+
+### Teste OK
+GET {{baseUrl}}/ok
+
+### 6. DOCUMENTAÇÃO
+
+### Acessar documentação Swagger
+### http://localhost:3000/api-docs
+
+### 7. INFORMAÇÕES DA API
+
+### Página inicial com endpoints
+GET http://localhost:3000/
