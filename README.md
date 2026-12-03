@@ -1,165 +1,168 @@
-# Sistema de Chamados Técnicos - API Backend
+# Technical Call System — Backend API
 
-API completa para gerenciamento de chamados técnicos com sistema de autenticação baseado em roles.
+REST API for managing technical support tickets, with role-based authentication.
 
-## 🚀 Tecnologias
+> This is the **API**. The web dashboard lives in [frontend-technical-call-system](https://github.com/vitorferreira9/frontend-technical-call-system).
+> **🔗 Live demo: [technical-call-system.vercel.app](https://technical-call-system.vercel.app)**
 
-- **Express.js** - Framework web para Node.js
-- **TypeScript** - Superset tipado do JavaScript
-- **JWT** - Autenticação com tokens
-- **bcryptjs** - Hash de senhas
-- **Supabase** - Banco de dados PostgreSQL
-- **Swagger** - Documentação da API
-- **CORS** - Middleware para Cross-Origin Resource Sharing
+## 🚀 Tech stack
 
-## 📁 Estrutura do Projeto
+- **Express.js** — web framework for Node.js
+- **TypeScript** — static typing
+- **JWT** — token-based authentication
+- **bcryptjs** — password hashing
+- **Supabase** — PostgreSQL database
+- **Swagger** — API documentation
+- **CORS** — cross-origin resource sharing middleware
+
+## 📁 Project structure
 
 ```
 src/
-├── config/          # Configurações (Supabase, Swagger)
-├── controllers/     # Controladores das rotas
-├── middlewares/     # Middlewares de autenticação e autorização
-├── routes/          # Definição das rotas
-├── scripts/         # Scripts utilitários
-├── app.ts           # Configuração do Express
-└── index.ts         # Ponto de entrada da aplicação
+├── config/          # Configuration (Supabase, Swagger)
+├── controllers/     # Route controllers
+├── middlewares/     # Authentication and authorization middlewares
+├── routes/          # Route definitions
+├── scripts/         # Utility scripts
+├── app.ts           # Express setup
+└── index.ts         # Application entry point
 ```
 
-## 🔐 Sistema de Autenticação
+## 🔐 Authentication
 
-### Tipos de Usuário:
-- **Admin** - Administrador único do sistema
-- **Solicitante** - Usuários que abrem chamados
+### User roles
+- **Admin** — the single system administrator
+- **Requester** — users who open tickets
 
-### Fluxo de Autenticação:
-1. Login com email e senha → Recebe token JWT
-2. Token deve ser enviado no header `Authorization: Bearer {token}`
-3. Admin tem acesso completo ao sistema
-4. Solicitantes podem abrir e acompanhar chamados
+### Flow
+1. Log in with email and password → receive a JWT
+2. Send the token in the `Authorization: Bearer {token}` header
+3. The admin has full access to the system
+4. Requesters can open and follow up on their tickets
 
-## ⚙️ Instalação e Configuração
+## ⚙️ Setup
 
-### 1. Instalar dependências:
+### 1. Install dependencies
 ```bash
 npm install
 ```
 
-### 2. Configurar variáveis de ambiente:
-Copie `.env.example` para `.env` e configure:
+### 2. Configure environment variables
+Copy `.env.example` to `.env` and fill it in:
 
 ```env
-# Servidor
+# Server
 PORT=3000
 NODE_ENV=development
 CORS_ORIGIN=*
 
 # JWT
-JWT_SECRET=sistema-chamados-jwt-secret-super-seguro-2025
+JWT_SECRET=your-long-random-secret
 JWT_EXPIRES_IN=24h
 
 # Supabase
-SUPABASE_URL=sua-url-do-supabase
-SUPABASE_ANON_KEY=sua-chave-anonima-do-supabase
+SUPABASE_URL=your-supabase-url
+SUPABASE_ANON_KEY=your-supabase-anon-key
 ```
 
-### 3. Executar em modo de desenvolvimento:
+### 3. Run in development mode
 ```bash
 npm run dev
 ```
 
-## 📋 Scripts Disponíveis
+## 📋 Scripts
 
-- `npm run dev` - Executa em modo de desenvolvimento com hot reload
-- `npm run build` - Compila o TypeScript para JavaScript
-- `npm run start` - Executa a versão compilada
-- `npm run clean` - Remove a pasta dist
+- `npm run dev` — runs in development mode with hot reload
+- `npm run build` — compiles TypeScript to JavaScript
+- `npm run start` — runs the compiled build
+- `npm run clean` — removes the `dist` folder
 
-## 🛣️ Endpoints da API
+## 🛣️ API endpoints
 
-### **Autenticação**
-- `POST /api/auth/login` - Login com email e senha
-- `GET /api/auth/me` - Dados do usuário autenticado
+### **Authentication**
+- `POST /api/auth/login` — log in with email and password
+- `GET /api/auth/me` — authenticated user's data
 
-### **Usuários** (Apenas Admin)
-- `GET /api/users` - Listar todos os usuários
-- `GET /api/users/:id` - Buscar usuário por ID
-- `POST /api/users` - Criar novo usuário (apenas solicitantes)
-- `PUT /api/users/:id` - Atualizar usuário
-- `DELETE /api/users/:id` - Remover usuário
+### **Users** (admin only)
+- `GET /api/users` — list all users
+- `GET /api/users/:id` — get a user by ID
+- `POST /api/users` — create a user (requesters only)
+- `PUT /api/users/:id` — update a user
+- `DELETE /api/users/:id` — delete a user
 
-### **Chamados**
-- `GET /api/chamados` - Listar chamados **(apenas admin)**
-- `GET /api/chamados/:id` - Buscar chamado por ID **(apenas admin)**
-- `POST /api/chamados` - Criar novo chamado **(solicitantes e admin)**
-- `PUT /api/chamados/:id/status` - Atualizar status do chamado **(apenas admin)**
-- `DELETE /api/chamados/:id` - Deletar chamado **(apenas admin)**
+### **Tickets** (`chamados`)
+- `GET /api/chamados` — list tickets **(admin only)**
+- `GET /api/chamados/:id` — get a ticket by ID **(admin only)**
+- `POST /api/chamados` — create a ticket **(requesters and admin)**
+- `PUT /api/chamados/:id/status` — update a ticket's status **(admin only)**
+- `DELETE /api/chamados/:id` — delete a ticket **(admin only)**
 
-### **Configurações** (apenas admin)
-- `GET /api/config/setores` - Listar setores disponíveis
-- `GET /api/config/categorias` - Listar categorias de chamados
-- `GET /api/config/prioridades` - Listar prioridades
-- `GET /api/config/status` - Listar status de chamados
-- `GET /api/config` - Obter todas as configurações
+### **Settings** (admin only)
+- `GET /api/config/setores` — list available departments
+- `GET /api/config/categorias` — list ticket categories
+- `GET /api/config/prioridades` — list priorities
+- `GET /api/config/status` — list ticket statuses
+- `GET /api/config` — get all settings
 
-### **Sistema**
-- `GET /api/test` - Rota de teste com informações detalhadas
-- `GET /api/ok` - Rota de teste simples
-- `GET /` - Informações gerais da API
+### **System**
+- `GET /api/test` — test route with detailed information
+- `GET /api/ok` — simple health check
+- `GET /` — general API information
 
-## 📚 Documentação
+## 📚 Documentation
 
-Acesse a documentação interativa Swagger em:
+Interactive Swagger docs are available at:
 ```
 http://localhost:3000/api-docs
 ```
 
-## 🎯 Fluxo de Trabalho
+## 🎯 Workflow
 
-### **Para Solicitantes:**
-1. Receber credenciais do administrador
-2. Fazer login na API
-3. **Criar chamados técnicos** (única ação permitida)
-4. Não podem ver chamados de outros usuários
+### **Requesters**
+1. Receive credentials from the administrator
+2. Log in to the API
+3. **Create technical tickets** (the only action allowed)
+4. Cannot see other users' tickets
 
-### **Para o Administrador:**
-1. Fazer login com as credenciais criadas no Supabase
-2. Criar novos usuários solicitantes
-3. Visualizar todos os chamados
-4. Alterar status dos chamados:
-   - **Aberto** → **Em andamento** → **Concluído**
-   - Ou marcar como **Em atraso**
-5. Adicionar soluções aos chamados concluídos
+### **Administrator**
+1. Log in with the credentials created in Supabase
+2. Create new requester users
+3. View all tickets
+4. Change ticket status:
+   - **Open** → **In progress** → **Done**
+   - Or mark as **Overdue**
+5. Add solutions to completed tickets
 
-## 🔧 Características do Sistema
+## 🔧 Highlights
 
-- ✅ **Admin Único** - Apenas um administrador no sistema
-- ✅ **Sem Atribuição** - Admin resolve chamados diretamente
-- ✅ **Status Simplificado** - Fluxo linear de status
-- ✅ **Autenticação JWT** - Tokens seguros com expiração
-- ✅ **Senhas Criptografadas** - Hash bcrypt com salt
-- ✅ **Documentação Swagger** - API totalmente documentada
-- ✅ **TypeScript** - Tipagem estática para maior segurança
-- ✅ **Path Mapping** - Imports limpos com aliases
+- ✅ **Single admin** — only one administrator in the system
+- ✅ **No assignment** — the admin resolves tickets directly
+- ✅ **Simple status flow** — linear ticket lifecycle
+- ✅ **JWT authentication** — secure tokens with expiration
+- ✅ **Hashed passwords** — bcrypt with salt
+- ✅ **Swagger docs** — fully documented API
+- ✅ **TypeScript** — static typing for safety
+- ✅ **Path mapping** — clean imports with aliases
 
-## 🧪 Testando a API
+## 🧪 Testing the API
 
-Use o arquivo `api-examples.http` com exemplos práticos de todas as rotas, ou importe para Postman/Insomnia.
+Use the `api-examples.http` file, which has practical examples for every route, or import it into Postman/Insomnia.
 
-### Exemplo de Login:
+### Login example
 ```bash
 curl -X POST http://localhost:3000/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"admin@sistema.com","senha":"Admin@123456"}'
+  -d '{"email":"admin@example.com","senha":"your-password"}'
 ```
 
-## 🛡️ Segurança
+## 🛡️ Security
 
-- Senhas com hash bcrypt (10 salt rounds)
-- Tokens JWT com expiração configurável
-- Middleware de autenticação em rotas protegidas
-- Validação de tipos de usuário
-- Prevenção de criação de admins via API
+- Passwords hashed with bcrypt (10 salt rounds)
+- JWTs with configurable expiration
+- Authentication middleware on protected routes
+- User role validation
+- Admins cannot be created through the API
 
 ---
 
-**Desenvolvido com ❤️ usando Node.js, TypeScript e Supabase**
+**Built with ❤️ using Node.js, TypeScript and Supabase**
