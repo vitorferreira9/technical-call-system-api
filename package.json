@@ -1,5 +1,5 @@
 {
-  "name": "backend-technical-call-system",
+  "name": "technical-call-system-api",
   "version": "1.0.0",
   "description": "API simples com Express, TypeScript e CORS",
   "main": "dist/index.js",

@@ -2,7 +2,7 @@
 
 REST API for managing technical support tickets, with role-based authentication.
 
-> This is the **API**. The web dashboard lives in [frontend-technical-call-system](https://github.com/vitorferreira9/frontend-technical-call-system).
+> This is the **API**. The web dashboard lives in [technical-call-system-web](https://github.com/vitorferreira9/technical-call-system-web).
 > **🔗 Live demo: [technical-call-system.vercel.app](https://technical-call-system.vercel.app)**
 
 ## 🚀 Tech stack
